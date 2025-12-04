@@ -1,0 +1,141 @@
+Do NOT rewrite my UI — only correct alignment, spacing, scaling, and button/icon behavior.
+
+=== QUICK MATCH / PANEL ALIGNMENT ===
+
+1) Move the "Join Next Game" / Quick Match panel LOWER so it does not overlap
+the username input. It should align vertically with the Single Player and Lobby
+button section, not sit above the username.
+
+2) Expand the Quick Match panel width to visually match or compliment the
+username input width. Both elements must feel balanced with equal left-right
+margins.
+
+3) Center the Quick Match panel horizontally. Remove the empty dead space on
+the right. Use responsive sizing:
+  - max-width: 60% of screen, or
+  - auto-scale relative to username input width.
+
+4) Maintain UI hierarchy:
+
+FRONTX title
+↓
+Username input
+↓
+Quick Match panel
+↓
+Buttons section (single player / create lobby / join lobby)
+↓
+Instructions + language
+↓
+Settings icon
+
+5) Ensure all panel containers scale responsively so wide screens do not leave
+empty unused gaps:
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+
+6) Maintain futuristic neon cyan style but ensure spacing and alignment are
+sharp, grid-centered, and consistent.
+
+
+=== WORLD MAP BACKGROUND INTEGRATION ===
+
+I uploaded a world map image. Use it as a faint full-screen background layer:
+
+✔ Responsive background image
+✔ Centered horizontally and vertically
+✔ opacity ~10–18%
+✔ tinted cyan glow (#00e6ff)
+✔ positioned behind my animated HUD effects but above the solid background
+
+Implement this using:
+
+1) A new fixed-position layer:
+
+   <div id="worldmap-layer"></div>
+
+2) CSS:
+
+   #worldmap-layer {
+     background-image: url('/assets/maps/worldmap.png'); /* adjust path */
+     background-repeat: no-repeat;
+     background-size: contain;
+     background-position: center;
+     opacity: 0.15;
+     filter: drop-shadow(0 0 12px rgba(0,230,255,0.5));
+     pointer-events: none;
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100vw;
+     height: 100vh;
+     z-index: 1; /* animated HUD on z=2 */
+   }
+
+3) Do NOT redraw via JavaScript — this must be static CSS to prevent flicker
+and performance issues.
+
+4) Keep existing HUD circles, particles, and animations — just make them render
+above the map layer.
+
+
+=== CREATE/JOIN LOBBY BUTTON FIX ===
+
+Fix the Create Lobby and Join Lobby buttons:
+
+1) Both buttons MUST be identical in:
+   - width
+   - height
+   - padding
+   - font size
+   - border thickness
+   - border radius
+   - glow / hover effects
+
+2) Align them side-by-side under the Single Player button using flexbox:
+
+   display: flex;
+   justify-content: center;
+   gap: 1.5rem;
+
+3) Fix icon behavior:
+   - icon should NOT jump left or right on hover
+   - anchor icon inside button using absolute positioning:
+
+       .button .icon {
+           position: absolute;
+           left: 12px;
+           top: 50%;
+           transform: translateY(-50%);
+           pointer-events: none;
+       }
+
+4) On hover, animate icon opacity or scale — NOT movement:
+
+       .button:hover .icon {
+           opacity: 1;
+           transform: scale(1.1);
+       }
+
+5) Button hover animation:
+   - smooth cyan glow expansion
+   - scale up ~3%
+   - easing: ease-in-out 200ms
+
+       .button:hover {
+           transform: scale(1.03);
+           box-shadow: 0 0 14px rgba(0,230,255,0.7);
+       }
+
+6) Ensure full clickable hitbox matches the visual size.
+
+
+=== FINAL IMPORTANT NOTES ===
+
+✔ Do NOT delete or rewrite my UI or animations — only update layout alignment,
+button sizing, icon anchoring, and world map placement.
+
+✔ The goal is to make everything symmetrical, centered, responsive,
+and professional without redesigning the existing components.
